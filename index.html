@@ -170,9 +170,9 @@ td a{text-decoration-color:var(--pink);text-underline-offset:3px}
 const R=(code,user,date,cap,v,l,c)=>({code,user,date,cap,v,l,c});
 const P=[
  {id:'barco',name:'Barco de papel en el Mapocho',when:'Septiembre 2026 · intervención urbana',
-  text:'Un barco de papel gigante lanzado al río Mapocho. Se hundió, se hizo viral y terminó en la tele: CHV lo publicó en Contigo en Directo.',
-  tags:['Salió en CHV','Viral'],pend:[],
-  reels:[R('Ddu3J9tAF85','contigoendirectocl x oeflamingo','25 sep 2026','Nota de Contigo en Directo (CHV)',679000,18000,292),
+  text:'Un barco de papel gigante lanzado al río Mapocho. Se hundió, se hizo viral y terminó en la tele, con una colaboración oficial con CHV Noticias en Contigo en Directo.',
+  tags:['Colab oficial con CHV Noticias','Viral'],pend:[],
+  reels:[R('Ddu3J9tAF85','CHV Noticias x Contigo en Directo x oeflamingo','25 sep 2026','Colab oficial con CHV Noticias',679000,18000,292),
          R('Dduvu0SJ_K7','oeflamingo','25 sep 2026','Primer intento fallido',276000,12000,26),
          R('Ddr8wwqpMQw','oeflamingo','24 sep 2026','La obra en el Mapocho',36100,1854,74)]},
  {id:'aura',name:'Batallas de aura',when:'Agosto 2026 · eventos en la calle',
@@ -228,7 +228,7 @@ const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
 const nf=new Intl.NumberFormat('es-CL');
 const short=n=>n>=1e6?(n/1e6).toLocaleString('es-CL',{maximumFractionDigits:1})+' M':n>=1e4?Math.round(n/1e3)+' mil':nf.format(n);
 const GH=/github\.io$/.test(location.hostname);
-const COVER={barco:'Ddr8wwqpMQw',aura:'DccUFZAznEk',colabs:'DdIM58wM4pG',marcas:'DfncSGPMpTX',video:'DOewdkwDG50',arte:'DLGaZnBOyD0',humor:'DectMvQpOZ0'};
+const COVER={barco:'Ddu3J9tAF85',aura:'DccUFZAznEk',colabs:'DdIM58wM4pG',marcas:'DfncSGPMpTX',video:'DOewdkwDG50',arte:'DLGaZnBOyD0',humor:'DectMvQpOZ0'};
 const emb=c=>GH?`<div class="emb"><iframe src="https://www.instagram.com/p/${c}/embed/" loading="lazy" title="Post de Instagram" scrolling="no"></iframe></div>`:'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 P.forEach(p=>{p.v=sum(p.reels,'v');p.l=sum(p.reels,'l');p.c=sum(p.reels,'c')});
