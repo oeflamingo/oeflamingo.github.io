@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>flami · curriculum creativo</title>
+<meta name="description" content="Proyectos creativos de flami (@oeflamingo) y los números que movieron en Instagram.">
+<meta property="og:title" content="flami · curriculum creativo">
+<meta property="og:description" content="Intervenciones urbanas, eventos, video, arte y ropa. 2,6 M de views en Instagram.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: media kit de un creativo para mostrar a marcas, con humor
+   IDEA afiche callejero / lienzo de pegatina: un cartel rosado flamenco con cifras gigantes
+   PICTURE barras de views por proyecto, gruesas, en la portada
+   COLOUR blanco, tinta casi negra, rosado flamenco dominante, verde ácido de acento
+   TYPE Anton (cartel) + Inter
+   LAYOUT laptop: título y cifra grande a la izquierda, barras a la derecha en banda rosada; teléfono: apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a10);--ink:light-dark(#170a10,#fbeef3);--mute:light-dark(#6b5560,#c3a9b5);--pink:#ff4f9a;--pinkd:light-dark(#d61f6c,#ff7cb4);--acid:#d4ff3a;--line:light-dark(#ecd9e2,#3a2430);--card:light-dark(#fff5f9,#1f1018)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--pink);color:#170a10;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hgrid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0}
+h1.disp{font-size:clamp(48px,8vw,96px)}
+.who{font-size:19px;max-width:34ch;margin:14px 0 22px;font-weight:500}
+.big{font-family:Anton,Impact,sans-serif;font-size:clamp(64px,11vw,140px);line-height:.95;white-space:nowrap}
+.bigl{font-weight:700;font-size:18px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;border-top:2px solid #170a10;padding-top:16px}
+.kpis b{display:block;font-family:Anton,Impact,sans-serif;font-size:32px;font-weight:400;line-height:1.1;white-space:nowrap}
+.kpis span{font-size:14px;font-weight:500}
+.bars{background:#170a10;color:#fbeef3;border-radius:6px;padding:22px 20px}
+.bars h2{font-size:20px;margin:0 0 4px;font-weight:800}
+.bars p{margin:0 0 16px;color:#d9bfcb;font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:12px;text-decoration:none}
+.row .nm{font-weight:600;font-size:15px}
+.row .vv{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.row .tr{grid-column:1/-1;height:16px;background:#2d1822;border-radius:2px}
+.row .fl{height:100%;background:var(--pink);border-radius:2px}
+.row:first-of-type .fl{background:var(--acid)}
+h2.sec{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 28px}
+.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);padding-block:30px;border-top:2px solid var(--ink)}
+.proj h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 6px}
+.when{font-weight:600;color:var(--pinkd);font-size:14px;margin-bottom:10px}
+.proj p{margin:0 0 12px;max-width:52ch}
+.nums{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0}
+.nums div{white-space:nowrap}
+.nums b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;display:block;line-height:1.1}
+.nums span{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;background:var(--acid);color:#170a10;font-weight:700;font-size:13px;padding:3px 9px;border-radius:3px;margin:0 6px 6px 0}
+.pend{display:inline-block;border:1.5px dashed var(--pinkd);color:var(--pinkd);font-weight:600;font-size:13px;padding:2px 8px;border-radius:3px;margin:0 6px 6px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:7px 8px}
+td{border-bottom:1px solid var(--line);padding:8px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{text-decoration-color:var(--pink);text-underline-offset:3px}
+.acc{background:var(--card)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.acard{border:1.5px solid var(--ink);border-radius:6px;padding:20px;background:var(--bg)}
+.acard h3{margin:0 0 4px;font-size:20px}
+.foot{background:#170a10;color:#fbeef3}
+.foot h2{color:var(--pink)}
+.foot a{color:var(--acid)}
+.src{font-size:13px;color:var(--mute);margin-top:22px}
+.foot .src{color:#c3a9b5}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.citem{border-top:1px solid var(--line);padding:16px 0}
+.citem .yr{font-weight:700;color:var(--pinkd);font-size:14px}
+.citem h4{margin:2px 0 4px;font-size:18px;line-height:1.3}
+.citem p{margin:0;color:var(--mute);font-size:15px}
+.citem a{text-decoration:none}
+.citem a:hover h4{text-decoration:underline;text-decoration-color:var(--pink)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.vcard{display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:6px;padding:18px;background:var(--bg)}
+.vcard b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;line-height:1.05;display:block;white-space:nowrap}
+.vcard .k{font-size:13px;color:var(--mute)}
+.vcard h4{margin:10px 0 2px;font-size:17px;line-height:1.3}
+.vcard p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hgrid,.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1 class="disp">flami<br>@oeflamingo</h1>
+      <p class="who">Creativo multidisciplinario de Santiago. Hago intervenciones urbanas, eventos en la calle, video, pintura, ropa y memes.</p>
+      <div class="big" id="bigViews">2,7 M</div>
+      <div class="bigl">views en Instagram con mis proyectos</div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="bars">
+      <h2>Lo que más se movió</h2>
+      <p>Views sumadas por proyecto</p>
+      <div id="bars"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <h2 class="sec">Proyectos</h2>
+      <p class="lede">Cada número sale directo de Instagram: views, likes y comentarios de cada reel. Los colabs se cuentan una sola vez. Acá van los reels que pasaron las 10 mil views.</p>
+      <div id="projects"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="sec">Con artistas</h2>
+      <p class="lede">Escenarios, dirección de arte, flyers, collage y foto para músicos y proyectos de la escena.</p>
+      <div class="clist" id="artistas"></div>
+    </div>
+  </section>
+
+  <section class="band acc">
+    <div class="wrap">
+      <h2 class="sec">Posts que reventaron</h2>
+      <p class="lede">Piezas de diseño, ropa y humor publicadas como foto o carrusel, ordenadas por likes.</p>
+      <div class="vgrid" id="virales"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="sec">Las cuentas</h2>
+      <p class="lede">Dos cuentas, dos públicos: la personal y la de memes. También me entrevistaron en <a href="https://www.instagram.com/p/DOCe_a1iWlR/">20S</a> y salí en CHV.</p>
+      <div class="agrid">
+        <div class="acard">
+          <h3><a href="https://www.instagram.com/oeflamingo/">@oeflamingo</a></h3>
+          <p>Cuenta personal: obra, procesos, humor y colabs.</p>
+          <div class="nums"><div><b>8.044</b><span>seguidores</span></div><div><b>60</b><span>publicaciones</span></div><div><b>679 mil</b><span>reel más visto</span></div></div>
+        </div>
+        <div class="acard">
+          <h3><a href="https://www.instagram.com/mevoyavolverlocoxuxetumare/">@mevoyavolverlocoxuxetumare</a></h3>
+          <p>Página de memes. Aquí salieron varias de las batallas de aura.</p>
+          <div class="nums"><div><b>52.021</b><span>seguidores</span></div><div><b>542</b><span>publicaciones</span></div><div><b>293 mil</b><span>reel más visto</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2 class="sec">Hagamos algo</h2>
+    <p style="font-size:19px;max-width:46ch">Para colabs, campañas o eventos, escríbeme por DM a <a href="https://www.instagram.com/oeflamingo/">@oeflamingo</a>.</p>
+    <p class="src">Datos leídos de Instagram el 4 de diciembre de 2026. Las views de Instagram se redondean (ej. "17,5 mil"), así que los totales son aproximados.</p>
+  </div>
+</footer>
+
+<script>
+{
+const R=(code,user,date,cap,v,l,c)=>({code,user,date,cap,v,l,c});
+const P=[
+ {id:'barco',name:'Barco de papel en el Mapocho',when:'Septiembre 2026 · intervención urbana',
+  text:'Un barco de papel gigante lanzado al río Mapocho. Se hundió, se hizo viral y terminó en la tele: CHV lo publicó en Contigo en Directo.',
+  tags:['Salió en CHV','Viral'],pend:[],
+  reels:[R('Ddu3J9tAF85','contigoendirectocl x oeflamingo','25 sep 2026','Nota de Contigo en Directo (CHV)',679000,18000,292),
+         R('Dduvu0SJ_K7','oeflamingo','25 sep 2026','Primer intento fallido',276000,12000,26),
+         R('Ddr8wwqpMQw','oeflamingo','24 sep 2026','La obra en el Mapocho',36100,1854,74)]},
+ {id:'aura',name:'Batallas de aura',when:'Agosto 2026 · eventos en la calle',
+  text:'Organicé la primera juntada de aura en Chile, en el Costanera Center, y después vinieron más batallas en la calle. La convocatoria en @mevoyavolverlocoxuxetumare juntó 15 mil likes. Los videos salieron entre @oeflamingo, @mevoyavolverlocoxuxetumare, @wearpedritos y @nosfuimosala_b.',
+  tags:['Serie de eventos','Colabs'],pend:[],
+  reels:[R('DccUFZAznEk','nosfuimosala_b x mevoy','24 ago 2026','Batalla de aura ft @yalunaa_777',293000,3588,7909),
+         R('DcmW-AMp0pU','oeflamingo x mevoy','28 ago 2026','Capitán Perú vs samurai',49700,1065,20),
+         R('DcUQlIuB7Bi','wearpedritos x oeflamingo','21 ago 2026','Farmin aura en el cenco',43200,1192,23),
+         R('DcnCfMOTLpM','mevoyavolverlocoxuxetumare','28 ago 2026','#aura',28800,null,null),
+         R('DcmdBInpYC_','oeflamingo x mevoy','28 ago 2026','#aura',28100,488,11),
+         R('DcoOiMrOJdR','wearpedritos x mevoy','29 ago 2026','El último farmeo de aura',17000,225,7)]},
+ {id:'colabs',name:'Colabs virales',when:'2024 - 2026',
+  text:'Reels hechos junto a otros creadores, que llevaron mi contenido a públicos nuevos.',tags:['Colabs'],pend:[],
+  reels:[R('DdIM58wM4pG','oeflamingo','10 sep 2026','Llegó @benjaelchipixd',464000,13000,200),
+         R('C_64D19O2cX','oeflamingo x laura_sad4life','14 sep 2024','Una aventura',233000,1869,29)]},
+ {id:'marcas',name:'Pitches a marcas',when:'Noviembre 2026 · serie',
+  text:'Serie donde le propongo ideas a marcas chilenas y gringas, a mi manera. La de Fruna fue la que más prendió.',
+  tags:['Serie'],pend:[],
+  reels:[R('DfncSGPMpTX','oeflamingo','11 nov 2026','Fruna GO merch',178000,17000,288),
+         R('Df6GcLJM4jq','oeflamingo','18 nov 2026','Rockstar Games / GTA',30800,1783,26),
+         R('DfX9WnpsWLR','oeflamingo','5 nov 2026','Axe y Rexona',13100,612,45)]},
+ {id:'video',name:'Video y dirección',when:'2025 - 2026 · encargos y colabs',
+  text:'Videos para artistas y marcas: grabación, dirección y edición.',
+  tags:['Por encargo'],pend:[],
+  reels:[R('DOewdkwDG50','oeflamingo','11 sep 2025','Video para @bunnyambitionboi',42700,842,23),
+         R('DdpcgrRog1w','ellaesmanuela x oeflamingo','23 sep 2026','Malhecha tattoo, cámara mía',41400,1052,17),
+         R('DRAUy-xCW3-','oeflamingo','13 nov 2025','Video para @bunnyambitionboi',25700,748,15),
+         R('DcM13pWJLq6','oeflamingo','18 ago 2026','Shortfilm para @happyberry.club',11700,553,39)]},
+ {id:'arte',name:'Pintura, ropa y diseño',when:'2024 - 2026',
+  text:'Cuadros, chaquetas pintadas, estampados y poleras. También mi tienda @wearpedritos.',
+  tags:['Obra a la venta'],pend:[],
+  reels:[R('DLN71TLS0MA','oeflamingo','22 jun 2025','Trollface jacket',24300,229,15),
+         R('DWjY8qSDjrd','oeflamingo','31 mar 2026','Polera Mumbai Indians',21000,279,45),
+         R('DPrcX8JicBp','oeflamingo x wearpedritos','11 oct 2025','Animación para @wearpedritos',14800,277,13),
+         R('DKdTZ54OpNL','oeflamingo','3 jun 2025','Cuadro KONEJO TALK, 100x80',12400,428,39),
+         R('DAUKM05yqPw','oeflamingo','24 sep 2024','Estampado casero',8768,342,39),
+         R('DgQlVhcsMFD','oeflamingo','27 nov 2026','@wearpedritos, mi nueva tienda',5938,146,17)]},
+ {id:'humor',name:'Humor y personajes',when:'2024 - 2026',
+  text:'Los reels de todos los días: disfraces, opiniones, el crítico de arte y lo que se me ocurra.',
+  tags:[],pend:[],
+  reels:[R('DectMvQpOZ0','oeflamingo','13 oct 2026','Paren Chile',26400,1120,13),
+         R('DW2WLJSDFg8','oeflamingo','7 abr 2026','Buenas tardes',18900,1003,36),
+         R('DgLvFlwM9xN','oeflamingo','25 nov 2026','Imran Potato: ¿delito o arte?',17500,545,16),
+         R('DfIvo5qMoT5','oeflamingo','30 oct 2026','Disfraz de Halloween',10200,401,20),
+         R('DgdAcdjMtYI','oeflamingo','2 dic 2026','Spotify Wrapped',7748,438,28),
+         R('DQK4WiyDBnQ','oeflamingo','23 oct 2025','Disfraz de sandía',7685,191,14),
+         R('DMylo3UsdNB','oeflamingo','31 jul 2025','La mode is flaming',7420,353,14),
+         R('DT_eHx9CT8M','oeflamingo','26 ene 2026','Panki',4321,158,10),
+         R('DU6sJR3iTH7','oeflamingo','18 feb 2026','La cárcel del agua es el hielo',3580,150,6)]}
+];
+const MIN=10000;P.forEach(p=>{p.reels=p.reels.filter(r=>r.v>=MIN)});
+const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+const nf=new Intl.NumberFormat('es-CL');
+const short=n=>n>=1e6?(n/1e6).toLocaleString('es-CL',{maximumFractionDigits:1})+' M':n>=1e4?Math.round(n/1e3)+' mil':nf.format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+P.forEach(p=>{p.v=sum(p.reels,'v');p.l=sum(p.reels,'l');p.c=sum(p.reels,'c')});
+const all=P.flatMap(p=>p.reels);
+const tv=sum(all,'v'),tl=sum(all,'l'),tc=sum(all,'c');
+document.getElementById('bigViews').textContent=short(tv);
+document.getElementById('kpis').innerHTML=[[short(tl),'likes en reels'],[nf.format(tc),'comentarios'],[all.length,'reels'],['272 mil','likes en 9 posts']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+const sorted=[...P].sort((a,b)=>b.v-a.v);const max=sorted[0].v;
+document.getElementById('bars').innerHTML=sorted.map(p=>`<a class="row" href="#${p.id}"><span class="nm">${esc(p.name)}</span><span class="vv">${short(p.v)}</span><span class="tr"><span class="fl" style="display:block;width:${(p.v/max*100).toFixed(1)}%"></span></span></a>`).join('');
+document.getElementById('projects').innerHTML=sorted.map(p=>`
+<article class="proj" id="${p.id}">
+ <div>
+  <h3>${esc(p.name)}</h3>
+  <div class="when">${esc(p.when)}</div>
+  <p>${esc(p.text)}</p>
+  <div>${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="nums"><div><b>${short(p.v)}</b><span>views</span></div><div><b>${short(p.l)}</b><span>likes</span></div><div><b>${nf.format(p.c)}</b><span>comentarios</span></div><div><b>${p.reels.length}</b><span>${p.reels.length===1?'reel':'reels'}</span></div></div>
+ </div>
+ <div class="scroll"><table>
+  <thead><tr><th>Reel</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Coment.</th></tr></thead>
+  <tbody>${p.reels.map(r=>`<tr><td><a href="https://www.instagram.com/reel/${r.code}/">${esc(r.cap)}</a><br><span style="color:var(--mute);font-size:13px">${esc(r.date)} · ${esc(r.user)}</span></td><td class="n">${nf.format(r.v)}</td><td class="n">${r.l==null?'oculto':nf.format(r.l)}</td><td class="n">${r.c==null?'oculto':nf.format(r.c)}</td></tr>`).join('')}</tbody>
+ </table></div>
+</article>`).join('');
+const C=[
+ ['2025','Escenario con Kuina en Lollapalooza Chile','Diseño del escenario. Con Dillom y amigos en el line up.','DHlkVJvuTQz'],
+ ['2025','BVMM day con @bunnyambitionboi','Arte y lanzamiento del disco, junto a @ovyze.','DJ2iop2SVF6'],
+ ['2025','Dirección de arte para Serafis','Película dirigida por @agstinu.','DSLgoKQiZ9H'],
+ ['2024','Flyers oficiales del Narco Cultour','Dirección creativa del tour latinoamericano de Rico Suave, gráficas con @elwerty.','C6_ytqzOCjv'],
+ ['2024','LSDR y 2000s de Dref Kun','Dirección creativa, foto y registro. 2000s junto a Ysy A.','C7FARHZOkLd'],
+ ['2024','Mixed media para @bunnyambitionboi y @harrynach','Hecho con @godersi, dirección de @agstinu.','C-_eDEyR31r'],
+ ['2023','Collage analógico para Mínimo Esfuerzo','Video oficial de Shishi Boss Paulito ft Duki.','CqYRcJcOjvV'],
+ ['2026','Autopoiesis para @gzsonline','Foto, edición y styling.','DczC6xWo4cP'],
+ ['2026','Gira violenta: Dillom y @bunnyambitionboi','Registro de la gira.','DfQVwAkn2j3'],
+ ['2026','Condorito shoes by flami','Zapatillas con @condoritooficial, todas las tallas.','DWC3iVjiUZ6'],
+ ['2026','Merch de Lil Pump en Chile','Polera "volao en ñato".','DXcI-cYDpHX'],
+ ['2025','Trollface jacket con @2high2flyyyy','Chaqueta pintada a mano, vendida.','DLGaZnBOyD0']
+];
+document.getElementById("artistas").innerHTML=[...C].sort((a,b)=>b[0]-a[0]).map(c=>`<div class="citem"><a href="https://www.instagram.com/p/${c[3]}/"><span class="yr">${c[0]}</span><h4>${esc(c[1])}</h4><p>${esc(c[2])}</p></a></div>`).join('');
+const V=[
+ ['Db_g7QwiU8G','Logo de Instagram','Mi propuesta de logo, ago 2026',56000,158],
+ ['DesF86iH8S3','Billete de $50.000 con Allende','Diseño de billete, oct 2026',40000,941],
+ ['Dc4tzYLM3dP','Flyers hechos con IA','sep 2026',37000,1447],
+ ['DecwmB0JIgk','Ñuble','oct 2026',35000,178],
+ ['DdZSmzzlBuy','Bandera chilena rediseñada','sep 2026',25000,196],
+ ['DWC3iVjiUZ6','Condorito shoes','mar 2026',21000,237],
+ ['DLGaZnBOyD0','Trollface jacket','jun 2025',20000,101],
+ ['DXcI-cYDpHX','Merch Lil Pump','abr 2026',19000,613],
+ ['Cz721DfOy9n','Infierno.Tokyo','nov 2023',19000,127]
+];
+document.getElementById('virales').innerHTML=V.map(v=>`<a class="vcard" href="https://www.instagram.com/p/${v[0]}/"><b>${short(v[3])}</b><span class="k">likes · ${nf.format(v[4])} comentarios</span><h4>${esc(v[1])}</h4><p>${esc(v[2])}</p></a>`).join('');
+const vl=V.reduce((a,v)=>a+v[3],0);
+}
+</script>
+</body>
+</html>
