@@ -6,7 +6,7 @@
 <title>flami · curriculum creativo</title>
 <meta name="description" content="Proyectos creativos de flami (@oeflamingo) y los números que movieron en Instagram.">
 <meta property="og:title" content="flami · curriculum creativo">
-<meta property="og:description" content="Intervenciones urbanas, eventos, video, arte y ropa. 2,6 M de views en Instagram.">
+<meta property="og:description" content="Intervenciones urbanas, eventos, video, arte y ropa. 2,6 M de reproducciones en Instagram.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ h1.disp{font-size:clamp(48px,8vw,96px)}
 .row:first-of-type .fl{background:var(--acid)}
 h2.sec{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px}
 .lede{color:var(--mute);max-width:62ch;margin:0 0 28px}
-.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);padding-block:30px;border-top:2px solid var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-block:30px;border-top:2px solid var(--ink)}
 .proj h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 6px}
 .when{font-weight:600;color:var(--pinkd);font-size:14px;margin-bottom:10px}
 .proj p{margin:0 0 12px;max-width:52ch}
@@ -78,13 +78,18 @@ td a{text-decoration-color:var(--pink);text-underline-offset:3px}
 .citem p{margin:0;color:var(--mute);font-size:15px}
 .citem a{text-decoration:none}
 .citem a:hover h4{text-decoration:underline;text-decoration-color:var(--pink)}
+.proj.has-emb{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.proj .scroll{margin-top:8px}
+.proj p{max-width:62ch}
+.emb{margin-top:14px;max-width:400px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.emb iframe{display:block;width:100%;height:560px;border:0}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .vcard{display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:6px;padding:18px;background:var(--bg)}
 .vcard b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;line-height:1.05;display:block;white-space:nowrap}
 .vcard .k{font-size:13px;color:var(--mute)}
 .vcard h4{margin:10px 0 2px;font-size:17px;line-height:1.3}
 .vcard p{margin:0;font-size:14px;color:var(--mute)}
-@media(max-width:860px){.hgrid,.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hgrid,.proj,.proj.has-emb{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
 </style>
 </head>
@@ -96,12 +101,12 @@ td a{text-decoration-color:var(--pink);text-underline-offset:3px}
       <h1 class="disp">flami<br>@oeflamingo</h1>
       <p class="who">Creativo multidisciplinario de Santiago. Hago intervenciones urbanas, eventos en la calle, video, pintura, ropa y memes.</p>
       <div class="big" id="bigViews">2,7 M</div>
-      <div class="bigl">views en Instagram con mis proyectos</div>
+      <div class="bigl">reproducciones en Instagram con mis proyectos</div>
       <div class="kpis" id="kpis"></div>
     </div>
     <div class="bars">
       <h2>Lo que más se movió</h2>
-      <p>Views sumadas por proyecto</p>
+      <p>Reproducciones sumadas por proyecto</p>
       <div id="bars"></div>
     </div>
   </div>
@@ -111,7 +116,7 @@ td a{text-decoration-color:var(--pink);text-underline-offset:3px}
   <section class="band">
     <div class="wrap">
       <h2 class="sec">Proyectos</h2>
-      <p class="lede">Cada número sale directo de Instagram: views, likes y comentarios de cada reel. Los colabs se cuentan una sola vez. Acá van los reels que pasaron las 10 mil views.</p>
+      <p class="lede">Cada número sale directo de Instagram. Los colabs se cuentan una sola vez y acá van los reels que pasaron las 10 mil reproducciones.</p>
       <div id="projects"></div>
     </div>
   </section>
@@ -222,27 +227,31 @@ const MIN=10000;P.forEach(p=>{p.reels=p.reels.filter(r=>r.v>=MIN)});
 const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
 const nf=new Intl.NumberFormat('es-CL');
 const short=n=>n>=1e6?(n/1e6).toLocaleString('es-CL',{maximumFractionDigits:1})+' M':n>=1e4?Math.round(n/1e3)+' mil':nf.format(n);
+const GH=/github\.io$/.test(location.hostname);
+const COVER={barco:'Ddr8wwqpMQw',aura:'DccUFZAznEk',colabs:'DdIM58wM4pG',marcas:'DfncSGPMpTX',video:'DOewdkwDG50',arte:'DLGaZnBOyD0',humor:'DectMvQpOZ0'};
+const emb=c=>GH?`<div class="emb"><iframe src="https://www.instagram.com/p/${c}/embed/" loading="lazy" title="Post de Instagram" scrolling="no"></iframe></div>`:'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 P.forEach(p=>{p.v=sum(p.reels,'v');p.l=sum(p.reels,'l');p.c=sum(p.reels,'c')});
 const all=P.flatMap(p=>p.reels);
 const tv=sum(all,'v'),tl=sum(all,'l'),tc=sum(all,'c');
 document.getElementById('bigViews').textContent=short(tv);
-document.getElementById('kpis').innerHTML=[[short(tl),'likes en reels'],[nf.format(tc),'comentarios'],[all.length,'reels'],['272 mil','likes en 9 posts']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+document.getElementById('kpis').innerHTML=[[short(tl),'likes en reels'],[short(tc),'comentarios'],[all.length,'reels'],['237 mil','likes en 8 posts']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
 const sorted=[...P].sort((a,b)=>b.v-a.v);const max=sorted[0].v;
 document.getElementById('bars').innerHTML=sorted.map(p=>`<a class="row" href="#${p.id}"><span class="nm">${esc(p.name)}</span><span class="vv">${short(p.v)}</span><span class="tr"><span class="fl" style="display:block;width:${(p.v/max*100).toFixed(1)}%"></span></span></a>`).join('');
 document.getElementById('projects').innerHTML=sorted.map(p=>`
-<article class="proj" id="${p.id}">
+<article class="proj${GH&&COVER[p.id]?' has-emb':''}" id="${p.id}">
  <div>
   <h3>${esc(p.name)}</h3>
   <div class="when">${esc(p.when)}</div>
   <p>${esc(p.text)}</p>
   <div>${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-  <div class="nums"><div><b>${short(p.v)}</b><span>views</span></div><div><b>${short(p.l)}</b><span>likes</span></div><div><b>${nf.format(p.c)}</b><span>comentarios</span></div><div><b>${p.reels.length}</b><span>${p.reels.length===1?'reel':'reels'}</span></div></div>
+  <div class="nums"><div><b>${short(p.v)}</b><span>reproducciones</span></div>${p.l>=10000?`<div><b>${short(p.l)}</b><span>likes</span></div>`:''}${p.c>=1000?`<div><b>${short(p.c)}</b><span>comentarios</span></div>`:''}<div><b>${p.reels.length}</b><span>${p.reels.length===1?'reel':'reels'}</span></div></div>
+  <div class="scroll"><table>
+  <thead><tr><th>Reel</th><th class="n">Reproducciones</th></tr></thead>
+  <tbody>${p.reels.map(r=>`<tr><td><a href="https://www.instagram.com/reel/${r.code}/">${esc(r.cap)}</a><br><span style="color:var(--mute);font-size:13px">${esc(r.date)} · ${esc(r.user)}</span></td><td class="n"><b>${nf.format(r.v)}</b></td></tr>`).join('')}</tbody>
+  </table></div>
  </div>
- <div class="scroll"><table>
-  <thead><tr><th>Reel</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Coment.</th></tr></thead>
-  <tbody>${p.reels.map(r=>`<tr><td><a href="https://www.instagram.com/reel/${r.code}/">${esc(r.cap)}</a><br><span style="color:var(--mute);font-size:13px">${esc(r.date)} · ${esc(r.user)}</span></td><td class="n">${nf.format(r.v)}</td><td class="n">${r.l==null?'oculto':nf.format(r.l)}</td><td class="n">${r.c==null?'oculto':nf.format(r.c)}</td></tr>`).join('')}</tbody>
- </table></div>
+ ${GH&&COVER[p.id]?`<div>${emb(COVER[p.id])}</div>`:''}
 </article>`).join('');
 const C=[
  ['2025','Escenario con Kuina en Lollapalooza Chile','Diseño del escenario. Con Dillom y amigos en el line up.','DHlkVJvuTQz'],
@@ -258,19 +267,18 @@ const C=[
  ['2026','Merch de Lil Pump en Chile','Polera "volao en ñato".','DXcI-cYDpHX'],
  ['2025','Trollface jacket con @2high2flyyyy','Chaqueta pintada a mano, vendida.','DLGaZnBOyD0']
 ];
-document.getElementById("artistas").innerHTML=[...C].sort((a,b)=>b[0]-a[0]).map(c=>`<div class="citem"><a href="https://www.instagram.com/p/${c[3]}/"><span class="yr">${c[0]}</span><h4>${esc(c[1])}</h4><p>${esc(c[2])}</p></a></div>`).join('');
+document.getElementById("artistas").innerHTML=[...C].sort((a,b)=>b[0]-a[0]).map(c=>`<div class="citem"><a href="https://www.instagram.com/p/${c[3]}/"><span class="yr">${c[0]}</span><h4>${esc(c[1])}</h4><p>${esc(c[2])}</p></a>${emb(c[3])}</div>`).join('');
 const V=[
  ['Db_g7QwiU8G','Logo de Instagram','Mi propuesta de logo, ago 2026',56000,158],
  ['DesF86iH8S3','Billete de $50.000 con Allende','Diseño de billete, oct 2026',40000,941],
  ['Dc4tzYLM3dP','Flyers hechos con IA','sep 2026',37000,1447],
- ['DecwmB0JIgk','Ñuble','oct 2026',35000,178],
  ['DdZSmzzlBuy','Bandera chilena rediseñada','sep 2026',25000,196],
  ['DWC3iVjiUZ6','Condorito shoes','mar 2026',21000,237],
  ['DLGaZnBOyD0','Trollface jacket','jun 2025',20000,101],
  ['DXcI-cYDpHX','Merch Lil Pump','abr 2026',19000,613],
  ['Cz721DfOy9n','Infierno.Tokyo','nov 2023',19000,127]
 ];
-document.getElementById('virales').innerHTML=V.map(v=>`<a class="vcard" href="https://www.instagram.com/p/${v[0]}/"><b>${short(v[3])}</b><span class="k">likes · ${nf.format(v[4])} comentarios</span><h4>${esc(v[1])}</h4><p>${esc(v[2])}</p></a>`).join('');
+document.getElementById('virales').innerHTML=V.map(v=>`<div><a class="vcard" href="https://www.instagram.com/p/${v[0]}/"><b>${short(v[3])}</b><span class="k">likes · ${nf.format(v[4])} comentarios</span><h4>${esc(v[1])}</h4><p>${esc(v[2])}</p></a>${emb(v[0])}</div>`).join('');
 const vl=V.reduce((a,v)=>a+v[3],0);
 }
 </script>
