@@ -211,8 +211,9 @@ const P=[
          R('Df6GcLJM4jq','oeflamingo','18 nov 2026','Rockstar Games / GTA',30800,1783,26),
          R('DfX9WnpsWLR','oeflamingo','5 nov 2026','Axe y Rexona',13100,612,45)]},
  {id:'arte',name:'Pintura, ropa y diseño',when:'2024 - 2026',
-  text:'Cuadros, chaquetas pintadas, estampados y poleras. También mi tienda @wearpedritos.',
+  text:'Cuadros, chaquetas pintadas, gorros, estampados y poleras. También mi tienda @wearpedritos.',
   tags:['Obra a la venta'],pend:[],
+  extra:[['C9BMPkPONJk','Flaminhats 2','Gorros pintados a mano con pincel, técnica mixta. Línea "toda mi ropa es pirata, el original soy yo", jul 2024.']],
   reels:[R('DLN71TLS0MA','oeflamingo','22 jun 2025','Trollface jacket',24300,229,15),
          R('DWjY8qSDjrd','oeflamingo','31 mar 2026','Polera Mumbai Indians',21000,279,45),
          R('DPrcX8JicBp','oeflamingo x wearpedritos','11 oct 2025','Animación para @wearpedritos',14800,277,13),
@@ -260,8 +261,9 @@ document.getElementById('projects').innerHTML=sorted.map(p=>`
   <thead><tr><th>Reel</th><th class="n">Reproducciones</th></tr></thead>
   <tbody>${p.reels.map(r=>`<tr><td><a href="https://www.instagram.com/reel/${r.code}/">${esc(r.cap)}</a><br><span style="color:var(--mute);font-size:13px">${esc(r.date)} · ${esc(r.user)}</span></td><td class="n"><b>${nf.format(r.v)}</b></td></tr>`).join('')}</tbody>
   </table></div>
+  ${(p.extra||[]).map(x=>`<div class="citem" style="margin-top:14px"><a href="https://www.instagram.com/p/${x[0]}/"><span class="yr">También</span><h4>${esc(x[1])}</h4><p>${esc(x[2])}</p></a></div>`).join('')}
  </div>
- ${GH&&COVER[p.id]?`<div>${emb(COVER[p.id])}</div>`:''}
+ ${GH&&COVER[p.id]?`<div>${emb(COVER[p.id])}${(p.extra||[]).map(x=>emb(x[0])).join('')}</div>`:''}
 </article>`).join('');
 const C=[
  ['2025','BVMM day con @bunnyambitionboi','Arte y lanzamiento del disco, junto a @ovyze.','DJ2iop2SVF6'],
